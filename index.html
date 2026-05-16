@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="新闻传播专业研究生求职个人主页 - 专注深度报道与内容策划">
+    <title>林清瑶 · 新闻传播硕士 | 内容策划与媒体运营</title>
+    <style>
+        /* ---------- RESET & 基础变量 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-600: #6c757d;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --deep-red: #b91c1c;    /* 强调色：深红（像严肃新闻头条） */
+            --navy-blue: #0a2540;   /* 藏蓝强调色用于点缀 */
+            --link-hover: #8b0000;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+            --border-light: 1px solid #eaeef2;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background-color: var(--white);
+            color: var(--gray-900);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: var(--white);
+            border-bottom: var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.96);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.3px;
+            color: var(--deep-red);
+            border-left: 4px solid var(--deep-red);
+            padding-left: 12px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--gray-800);
+            transition: color 0.2s ease;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: var(--deep-red);
+        }
+        /* 移动端导航适配 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* 通用章节 */
+        section {
+            padding: 64px 0;
+            border-bottom: var(--border-light);
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            background-color: var(--deep-red);
+        }
+
+        /* Hero区域 */
+        .hero {
+            padding: 56px 0 48px;
+            background-color: var(--gray-50);
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-left {
+            flex: 1.2;
+            min-width: 260px;
+        }
+        .hero-left .name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+        .hero-left .tagline {
+            font-size: 1.25rem;
+            color: var(--deep-red);
+            font-weight: 500;
+            margin: 0.5rem 0 0.75rem 0;
+            border-left: 3px solid var(--deep-red);
+            padding-left: 12px;
+        }
+        .hero-left .bio-meta {
+            color: var(--gray-600);
+            font-size: 1rem;
+            margin: 0.75rem 0 1rem 0;
+        }
+        .hero-left .job-position {
+            font-size: 1.1rem;
+            background: var(--white);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            border: 1px solid var(--gray-200);
+            font-weight: 450;
+        }
+        .hero-right {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+        .avatar-placeholder {
+            width: 220px;
+            height: 220px;
+            background-color: #e2e6ea;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            border: 4px solid white;
+            transition: transform 0.2s;
+        }
+        /* 实际使用时将src替换为images/your-photo.jpg */
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #d9e2ec;
+        }
+        @media (max-width: 768px) {
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-left .tagline {
+                border-left: none;
+                padding-left: 0;
+                text-align: center;
+            }
+            .hero-left .job-position {
+                margin-top: 0.5rem;
+            }
+            .section-title::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .section-title {
+                display: block;
+                text-align: center;
+            }
+        }
+
+        /* 关于我 */
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        /* 代表作品卡片样式 (时间线/卡片混合) */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .work-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: box-shadow 0.2s ease, transform 0.1s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        .work-card:hover {
+            box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.1);
+            border-color: #dee2e6;
+        }
+        .work-type {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: var(--gray-100);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            color: var(--deep-red);
+            letter-spacing: 0.3px;
+            margin-bottom: 0.75rem;
+            border-left: 2px solid var(--deep-red);
+        }
+        .work-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0.5rem 0 0.3rem 0;
+            color: var(--gray-900);
+        }
+        .work-meta {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            display: flex;
+            gap: 0.8rem;
+            margin: 0.5rem 0;
+            flex-wrap: wrap;
+        }
+        .work-desc {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            margin: 0.75rem 0;
+            line-height: 1.45;
+        }
+        .work-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--deep-red);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: 0.2s;
+        }
+        .work-link:hover {
+            border-bottom-color: var(--deep-red);
+        }
+
+        /* 实习经历 */
+        .exp-item {
+            margin-bottom: 2.5rem;
+        }
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+        .exp-company {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        .exp-role {
+            font-weight: 500;
+            color: var(--deep-red);
+            margin-left: 0.5rem;
+        }
+        .exp-date {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            background: var(--gray-100);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .exp-list {
+            padding-left: 1.2rem;
+            margin-top: 0.6rem;
+        }
+        .exp-list li {
+            margin: 0.5rem 0;
+            color: var(--gray-700);
+        }
+
+        /* 技能标签 */
+        .skills-box {
+            background: var(--gray-50);
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin-top: 0.5rem;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .skill-tag {
+            background: white;
+            border: 1px solid var(--gray-200);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-800);
+            transition: all 0.2s;
+        }
+        .skill-tag:hover {
+            border-color: var(--deep-red);
+            color: var(--deep-red);
+        }
+
+        /* 联系方式区域 */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.2rem 0;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-800);
+            text-decoration: none;
+            font-weight: 450;
+            border-bottom: 1px dotted transparent;
+        }
+        .contact-item:hover {
+            color: var(--deep-red);
+            border-bottom-color: var(--deep-red);
+        }
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            background: var(--gray-50);
+            border-top: var(--border-light);
+        }
+        hr {
+            border: none;
+            border-top: 1px solid var(--gray-200);
+        }
+        a {
+            text-decoration: none;
+        }
+        .button-resume {
+            background: transparent;
+            border: 1px solid var(--deep-red);
+            border-radius: 30px;
+            padding: 0.4rem 1rem;
+            color: var(--deep-red);
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .button-resume:hover {
+            background: var(--deep-red);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">LIN Qingyao</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#works">代表作品</a></li>
+                <li><a href="#experience">实习经历</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero 首屏区域: 左侧信息+右侧照片 -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-left">
+                    <h1 class="name">林清瑶</h1>
+                    <div class="tagline">深度报道 · 内容策划 · 品牌叙事</div>
+                    <div class="bio-meta">复旦大学 新闻传播学 硕士 | 2025届</div>
+                    <div class="job-position">🎯 职业定位：专注深度报道与内容策划 · 媒体/品牌运营</div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="#works" style="background: var(--deep-red); color: white; padding: 0.5rem 1.5rem; border-radius: 30px; display: inline-block; font-weight: 500;">📄 浏览作品集</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <!-- 图片说明：将正式半身照命名为 profile.jpg 放入 images/ 文件夹，替换下方图片路径 -->
+                    <div class="avatar-placeholder">
+                        <img class="avatar-img" src="images/profile.jpg" alt="林清瑶 正式半身照">
+                        <!-- 注释：请将照片放入 images/profile.jpg，尺寸建议 400x400 像素，清晰半身照 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于我 板块 -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">关于我</h2>
+                <div class="about-text">
+                    <p><strong>学术背景</strong> · 复旦大学新闻学院硕士（2022-2025），主修新闻传播理论与融合报道，GPA 3.9/4.0。本科期间获得校级优秀毕业生，毕业论文《数字时代媒体公信力构建》获学院优秀论文。系统掌握传播学研究方法、数据新闻及叙事理论。</p>
+                    <p><strong>实践经历</strong> · 曾于澎湃新闻“湃客”栏目实习，参与深度调查报道2篇，累计阅读量50w+；在奥美公关（上海）担任品牌内容实习生，为国际美妆客户撰写新闻稿、社交媒体策略；在字节跳动内容运营岗协助“今日头条”文化频道策划线上专题，活动曝光量提升30%。具备融合媒体采编与公关内容生产能力。</p>
+                    <p><strong>能力特长</strong> · 擅长从选题挖掘到多渠道分发全流程内容生产。深度报道写作、数据可视化叙事、短视频脚本与策划、新媒体矩阵运营。拥有扎实的跨部门沟通与项目推进能力，抗压性强，适应媒体与互联网节奏。</p>
+                    <p>🔍 相信优质内容的长期价值，希望用专业的故事讲述和策略思考，在媒体、品牌或互联网内容岗位创造影响力。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 代表作品 (卡片列表 + 时间线风格, 展示4-6个作品) -->
+        <section id="works">
+            <div class="container">
+                <h2 class="section-title">代表作品</h2>
+                <div class="works-grid">
+                    <!-- 作品 1 - 深度报道 -->
+                    <div class="work-card">
+                        <span class="work-type">📰 深度报道</span>
+                        <div class="work-title">外卖骑手困在系统里之后：算法与人性的博弈</div>
+                        <div class="work-meta"><span>澎湃新闻 · 湃客</span><span>2024.03</span></div>
+                        <div class="work-desc">历时两个月走访、调研，深度解析平台算法对骑手劳动权益的影响，专访行业学者与一线骑手，文章被多家媒体转载，全网阅读量82w+。</div>
+                        <a href="#" class="work-link" target="_blank">阅读原文 →</a>
+                        <!-- 注释：替换 # 为真实链接，例如 https://xxx.com/article1 -->
+                    </div>
+                    <!-- 作品 2 - 短视频策划 -->
+                    <div class="work-card">
+                        <span class="work-type">🎬 短视频 / 纪录片</span>
+                        <div class="work-title">《旧书店里的城与人》</div>
+                        <div class="work-meta"><span>澎湃新闻 · 温度工作室</span><span>2024.08</span></div>
+                        <div class="work-desc">担任策划与出镜采访，拍摄独立纪录片展现上海旧书店经营困境，视频播放量28w，获澎湃“月度优秀视频”提名。</div>
+                        <a href="#" class="work-link" target="_blank">观看视频 →</a>
+                    </div>
+                    <!-- 作品 3 - 公关稿件 -->
+                    <div class="work-card">
+                        <span class="work-type">📌 公关稿 / 品牌文案</span>
+                        <div class="work-title">奥美x雅诗兰黛：全新“夜间修护”整合传播新闻稿</div>
+                        <div class="work-meta"><span>奥美公关 (实习产出)</span><span>2024.11</span></div>
+                        <div class="work-desc">主笔品牌新闻稿及媒体资料包，帮助新品发布会获得20+主流媒体露出，强化品牌专业形象，获客户好评。</div>
+                        <a href="#" class="work-link" target="_blank">查看案例 →</a>
+                    </div>
+                    <!-- 作品 4 - 社交媒体策划 -->
+                    <div class="work-card">
+                        <span class="work-type">📱 社交媒体策划</span>
+                        <div class="work-title">「文化漫游指南」小红书账号运营方案</div>
+                        <div class="work-meta"><span>字节跳动 · 内容运营实习</span><span>2025.01</span></div>
+                        <div class="work-desc">策划针对Z世代的博物馆话题“城市文化切片”，3篇笔记互动率提高150%，粉丝增长1.2w，形成可复用的内容模板。</div>
+                        <a href="#" class="work-link" target="_blank">方案详情 →</a>
+                    </div>
+                    <!-- 作品 5 - 数据新闻 -->
+                    <div class="work-card">
+                        <span class="work-type">📊 数据新闻</span>
+                        <div class="work-title">十年气候政策追踪：中国碳减排成效可视化</div>
+                        <div class="work-meta"><span>复旦“数知实验室”</span><span>2024.05</span></div>
+                        <div class="work-desc">使用Python、 Flourish制作动态数据图表，合作发表于《澎湃·美数课》，荣获学院数据新闻奖。</div>
+                        <a href="#" class="work-link" target="_blank">交互作品 →</a>
+                    </div>
+                    <!-- 作品 6 - 品牌长文案/特稿 -->
+                    <div class="work-card">
+                        <span class="work-type">✍️ 品牌特稿</span>
+                        <div class="work-title">单向空间 × 雷克萨斯：纸间沉浸 · 实体书店重启计划</div>
+                        <div class="work-meta"><span>自由撰稿 (独立承接)</span><span>2024.09</span></div>
+                        <div class="work-desc">为品牌联名活动撰写特稿，通过人物故事唤起阅读情怀，刊于品牌官方公众号，阅读量4.5w+，提升文化调性。</div>
+                        <a href="#" class="work-link" target="_blank">阅读原文 →</a>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.8rem; text-align: right; color: var(--gray-600);">※ 点击原文链接可查看完整作品，链接后期可根据实际情况替换。</p>
+            </div>
+        </section>
+
+        <!-- 实习 & 项目经历 -->
+        <section id="experience">
+            <div class="container">
+                <h2 class="section-title">实习经历</h2>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div><span class="exp-company">澎湃新闻 · 湃客编辑部</span><span class="exp-role">深度报道实习记者</span></div>
+                        <div class="exp-date">2024.03 – 2024.09</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>参与调查报道《消失的公共电话亭》和《社区食堂生存调查》，独立完成资料收集、采访及初稿撰写，两篇文章累计阅读量64w+，并被腾讯新闻转载。</li>
+                        <li>协助编辑完成每周深度选题会，提出3个选题被采纳，其中1个落地为系列策划。</li>
+                        <li>熟练使用统计工具进行数据清洗，辅助记者产出数据新闻图表。</li>
+                    </ul>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div><span class="exp-company">奥美公关（上海）</span><span class="exp-role">品牌内容实习生 (PR方向)</span></div>
+                        <div class="exp-date">2024.10 – 至今</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>负责国际美妆客户日常新闻稿、媒体问答库撰写，支持季度公关战役，稿件发布媒体覆盖率达95%。</li>
+                        <li>参与竞品分析及舆情监测，产出周报报告辅助策略调整，优化客户媒体形象。</li>
+                        <li>协助线下活动媒体接待及briefing book制作，完成活动传播效果分析报告。</li>
+                    </ul>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div><span class="exp-company">字节跳动 · 内容运营中心</span><span class="exp-role">内容策划实习生 (今日头条文化频道)</span></div>
+                        <div class="exp-date">2023.07 – 2024.01</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>主导频道“非遗在身边”创作者活动，对接30+优质创作者，专题曝光提升180%，新增用户订阅2w+。</li>
+                        <li>参与热点内容池运营，撰写推荐语与标签，优化内容分发效率，日均点击率提高12%。</li>
+                        <li>协助完成季度内容复盘报告，沉淀创作者激励方法论。</li>
+                    </ul>
+                </div>
+                <h2 class="section-title" style="margin-top: 1.8rem;">项目经验</h2>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div><span class="exp-company">《上海社区媒介形象重塑》课题</span><span class="exp-role">核心研究员</span></div>
+                        <div class="exp-date">2024.02 – 2024.08</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>参与上海市级创新项目，通过深度访谈和问卷调查，分析社区媒体传播现状，产出2.5w字报告及政策建议。</li>
+                        <li>研究成果在学院学术论坛汇报并获“优秀项目奖”。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能标签区域 -->
+        <section style="border-bottom: var(--border-light);">
+            <div class="container">
+                <h2 class="section-title">核心技能</h2>
+                <div class="skills-box">
+                    <div class="skill-tags">
+                        <span class="skill-tag">深度采访与写作</span>
+                        <span class="skill-tag">内容策划与专题运营</span>
+                        <span class="skill-tag">数据分析 (Excel/Tableau)</span>
+                        <span class="skill-tag">新媒体运营 (双微/小红书/B站)</span>
+                        <span class="skill-tag">视频剪辑 (Premiere/剪映)</span>
+                        <span class="skill-tag">公关稿件撰写</span>
+                        <span class="skill-tag">跨部门协作与提案</span>
+                        <span class="skill-tag">舆情监测/媒介关系</span>
+                        <span class="skill-tag">基础Python/数据可视化</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">联系方式</h2>
+                <div class="contact-links">
+                    <a href="mailto:qingya.lin@fudan.edu.cn" class="contact-item">📧 qingya.lin@fudan.edu.cn</a>
+                    <span class="contact-item">📞 (+86) 188-5162-9708</span>
+                    <a href="#" class="contact-item" target="_blank">📁 个人作品集站 (notion/语雀) </a>
+                    <a href="#" class="contact-item" target="_blank">🐙 GitHub / 数据新闻代码库</a>
+                    <a href="#" class="contact-item" target="_blank">📱 公众号: 清瑶的叙事簿</a>
+                </div>
+                <p style="color: var(--gray-600); font-size: 0.8rem; margin-top: 8px;">* 作品集与GitHub链接建设中，可随时联系索要最新简历及完整作品附件。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 林清瑶 — 新闻传播硕士 · 求职个人主页 | 深度内容创作者 | 数据与故事的桥梁</p>
+            <p style="margin-top: 8px;">📸 本页照片位置：images/profile.jpg | 作品链接可一键替换，所有标注仅供参考</p>
+        </div>
+    </footer>
+    <!-- 注：所有原始链接预留为 #，使用时替换真实 URL；图片需自行放置于 images 文件夹；代表作品卡片数量可增减，结构清晰。 -->
+</body>
+</html>
